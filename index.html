@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactief Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Portfolio navigatie">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">IP</div>
+          <div>
+            <p class="eyebrow">Portfolio platform</p>
+            <h1>Interactief Portfolio</h1>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="Hoofdonderdelen">
+          <button class="tab-button active" data-tab="project" type="button">
+            <span aria-hidden="true">▦</span>
+            Project
+          </button>
+          <button class="tab-button" data-tab="persoonlijk" type="button">
+            <span aria-hidden="true">◉</span>
+            Persoonlijk
+          </button>
+          <button class="tab-button" data-tab="kort-cyclisch" type="button">
+            <span aria-hidden="true">↻</span>
+            Kort cyclisch
+          </button>
+        </nav>
+
+        <section class="progress-card" aria-label="Portfolio voortgang">
+          <div class="progress-row">
+            <span>Totale voortgang</span>
+            <strong id="overallProgress">0%</strong>
+          </div>
+          <div class="meter" aria-hidden="true"><span id="overallMeter"></span></div>
+        </section>
+      </aside>
+
+      <main class="content">
+        <section class="workspace-hero">
+          <div>
+            <p class="eyebrow">Werkruimte</p>
+            <h2 id="sectionTitle">Project</h2>
+          </div>
+          <div class="hero-actions">
+            <button class="icon-button" id="resetDemo" type="button" title="Demo-data herstellen">↺</button>
+            <button class="primary-button" id="exportState" type="button">Exporteer voortgang</button>
+          </div>
+        </section>
+
+        <section class="tab-panel active" id="project" aria-labelledby="project-title">
+          <div class="section-heading">
+            <div>
+              <h3 id="project-title">Projectdeliverables</h3>
+              <p>Alle stappen van Design Thinking, met concrete bewijsstukken en status.</p>
+            </div>
+            <div class="pill">Design Thinking</div>
+          </div>
+
+          <div class="thinking-grid" id="deliverablesGrid"></div>
+
+          <div class="split-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Innovatiehub</h3>
+                <span class="pill">2-wekelijks</span>
+              </div>
+              <div class="timeline" id="innovationTimeline"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Projectnotities</h3>
+                <span class="pill">Live</span>
+              </div>
+              <textarea id="projectNotes" aria-label="Projectnotities"></textarea>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="persoonlijk" aria-labelledby="persoonlijk-title">
+          <div class="section-heading">
+            <div>
+              <h3 id="persoonlijk-title">Persoonlijke ontwikkeling</h3>
+              <p>Leerdoelen bestaan uit meetbare acties en tastbare producten.</p>
+            </div>
+            <div class="pill"><span id="learningProgress">0%</span> afgerond</div>
+          </div>
+
+          <div class="learning-goals" id="learningGoals"></div>
+        </section>
+
+        <section class="tab-panel" id="kort-cyclisch" aria-labelledby="kort-cyclisch-title">
+          <div class="section-heading">
+            <div>
+              <h3 id="kort-cyclisch-title">Kort cyclische opdrachten</h3>
+              <p>Uitwerkingen, feedback en iteraties per korte opdracht.</p>
+            </div>
+            <button class="primary-button" id="addCycle" type="button">Nieuwe opdracht</button>
+          </div>
+
+          <div class="cycle-board" id="cycleBoard"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="exportDialog">
+      <form method="dialog">
+        <div class="panel-heading">
+          <h3>Portfolio export</h3>
+          <button class="icon-button" value="close" type="submit" title="Sluiten">×</button>
+        </div>
+        <pre id="exportOutput"></pre>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
